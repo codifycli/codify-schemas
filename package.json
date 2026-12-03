@@ -1,10 +1,13 @@
 {
   "name": "@codifycli/schemas",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "JSON Schemas and types that govern the message format and Codify config formats for Codify",
   "type": "module",
   "main": "dist/index.js",
   "typings": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "test": "vitest",
     "prepublishOnly": "tsc",
