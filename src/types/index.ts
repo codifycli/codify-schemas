@@ -323,6 +323,12 @@ export interface ResourceDefinition {
    * required type that is missing. Plugins built before this field existed don't send it.
    */
   requires?: string[];
+  /**
+   * Parameters that hold a list of items the resource manages (ex: `formulae` and `casks` of homebrew, `nodeVersions`
+   * of nvm). Destroying the resource removes all of them, so before a destroy the CLI asks which items to remove, or
+   * whether to remove the resource itself. Plugins built before this field existed don't send it.
+   */
+  destroyItemParameters?: string[];
 }
 
 export interface InitializeRequestData {
