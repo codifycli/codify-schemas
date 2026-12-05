@@ -329,6 +329,11 @@ export interface ResourceDefinition {
    * whether to remove the resource itself. Plugins built before this field existed don't send it.
    */
   destroyItemParameters?: string[];
+  /**
+   * The resource itself can't be destroyed (ex: apt, npm): destroying it only removes the items of
+   * {@link destroyItemParameters}, and the CLI doesn't offer to remove the resource itself.
+   */
+  destroyItemsOnly?: boolean;
 }
 
 export interface InitializeRequestData {

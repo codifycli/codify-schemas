@@ -60,6 +60,7 @@ describe('Get resources response data schema', () => {
     expect(validate({
       resourceDefinitions: [
         { type: 'homebrew', dependencies: [], destroyItemParameters: ['formulae', 'casks'] },
+        { type: 'apt', dependencies: [], destroyItemParameters: ['install'], destroyItemsOnly: true },
         { type: 'alias', dependencies: [] },
       ]
     })).to.be.true;
@@ -67,6 +68,12 @@ describe('Get resources response data schema', () => {
     expect(validate({
       resourceDefinitions: [
         { type: 'homebrew', dependencies: [], destroyItemParameters: 'formulae' },
+      ]
+    })).to.be.false;
+
+    expect(validate({
+      resourceDefinitions: [
+        { type: 'apt', dependencies: [], destroyItemParameters: ['install'], destroyItemsOnly: 'yes' },
       ]
     })).to.be.false;
   });

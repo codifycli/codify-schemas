@@ -54,6 +54,10 @@
             },
             "description": "Parameters that hold a list of items the resource manages (ex: the formulae and casks of homebrew, the node versions of nvm). Destroying the resource removes all of them, so before a destroy the CLI asks which items to remove, or whether to remove the resource itself. Plugins built before this field existed don't send it."
           },
+          "destroyItemsOnly": {
+            "type": "boolean",
+            "description": "The resource itself can't be destroyed (ex: apt, npm): destroying it only removes the items of destroyItemParameters, and the CLI doesn't offer to remove the resource itself."
+          },
           "supersededBy": {
             "type": "string",
             "description": "The type of another resource that manages the same system state as this one (ex: alias is superseded by aliases). This resource is skipped when both are imported automatically (init / import all)."
