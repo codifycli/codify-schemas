@@ -25,7 +25,11 @@
     "operatingSystems": {
       "type": "array",
       "items": {
-        "enum": ["Darwin", "Linux", "Windows_NT"]
+        "enum": [
+          "Darwin",
+          "Linux",
+          "Windows_NT"
+        ]
       }
     },
     "linuxDistros": {
@@ -78,7 +82,46 @@
     "exampleConfigs": {
       "type": "object",
       "description": "Some example configs. This makes it for the user."
+    },
+    "category": {
+      "enum": [
+        "package-managers",
+        "languages-runtimes",
+        "editors-ides",
+        "ai-tools",
+        "git-github",
+        "shell-files",
+        "ssh",
+        "cloud-infrastructure",
+        "containers-vms",
+        "mobile-development",
+        "macos-system",
+        "projects-scripts",
+        "utilities"
+      ],
+      "description": "The category the resource is listed under in the registry (codifycli.com/resources)"
+    },
+    "keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Search terms for the registry that aren't in the type or the description (ex: node, python, version-manager)"
+    },
+    "homepage": {
+      "type": "string",
+      "description": "The website of the tool the resource installs or configures"
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Resource types that do the same job (ex: fnm for nvm). Shown on the resource's registry page"
     }
   },
-  "required": ["type", "plugin"]
+  "required": [
+    "type",
+    "plugin"
+  ]
 }

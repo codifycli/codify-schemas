@@ -224,6 +224,23 @@ export interface GetResourceInfoRequestData {
   type: string;
 }
 
+/** Categories of the resource registry (codifycli.com/resources). */
+export enum ResourceCategory {
+  PACKAGE_MANAGERS = 'package-managers',
+  LANGUAGES_RUNTIMES = 'languages-runtimes',
+  EDITORS_IDES = 'editors-ides',
+  AI_TOOLS = 'ai-tools',
+  GIT_GITHUB = 'git-github',
+  SHELL_FILES = 'shell-files',
+  SSH = 'ssh',
+  CLOUD_INFRASTRUCTURE = 'cloud-infrastructure',
+  CONTAINERS_VMS = 'containers-vms',
+  MOBILE_DEVELOPMENT = 'mobile-development',
+  MACOS_SYSTEM = 'macos-system',
+  PROJECTS_SCRIPTS = 'projects-scripts',
+  UTILITIES = 'utilities',
+}
+
 export interface GetResourceInfoResponseData {
   plugin: string;
   type: string;
@@ -248,6 +265,14 @@ export interface GetResourceInfoResponseData {
     example1?: Record<string, unknown>;
     example2?: Record<string, unknown>;
   };
+  /** Category in the registry. Plugins built before 1.10.0 don't send it. */
+  category?: ResourceCategory;
+  /** Search terms for the registry that aren't in the type or the description (ex: node, version-manager) */
+  keywords?: string[];
+  /** Website of the tool the resource installs or configures */
+  homepage?: string;
+  /** Resource types that do the same job (ex: fnm for nvm) */
+  alternatives?: string[];
 }
 
 export interface MatchRequestData {

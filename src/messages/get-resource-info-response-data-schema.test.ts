@@ -1,7 +1,7 @@
 import schema from './get-resource-info-response-data-schema.json';
 import { describe, it, expect } from 'vitest'
 import Ajv from 'ajv'
-import {GetResourceInfoResponseData} from "../types/index.js";
+import {GetResourceInfoResponseData, ResourceCategory} from "../types/index.js";
 
 const ajv = new Ajv({
   strict: true,
@@ -146,6 +146,27 @@ describe('Get resources response data schema', () => {
       plugin: 'core-plugin',
       allowMultiple: {}
     })).to.be.false;
+  })
+
+
+  it('accepts registry metadata (1.10.0)', () => {
+    const validate = ajv.compile(schema);
+    const data: GetResourceInfoResponseData = {
+      type: 'nvm',
+      plugin: 'default',
+      allowMultiple: false,
+      category: ResourceCategory.LANGUAGES_RUNTIMES,
+      keywords: ['node', 'version-manager'],
+      homepage: 'https://github.com/nvm-sh/nvm',
+      alternatives: ['fnm', 'asdf'],
+    };
+    expect(validate(data)).to.be.true;
+  })
+
+  it('rejects unknown categories', () => {
+    const validate = ajv.compile(schema);
+    expect(validate({ type: 'nvm', plugin: 'default', category: 'node' })).to.be.false;
+    expect(validate({ type: 'nvm', plugin: 'default', keywords: 'node' })).to.be.false;
   })
 
 })
