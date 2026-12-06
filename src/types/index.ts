@@ -359,6 +359,12 @@ export interface ResourceDefinition {
    * {@link destroyItemParameters}, and the CLI doesn't offer to remove the resource itself.
    */
   destroyItemsOnly?: boolean;
+  /**
+   * Parameters the CLI asks for when the resource is applied by name (`codify apply homebrew`), even though they are
+   * optional (ex: `formulae` and `casks` of homebrew). Answers may be left empty. Never asked for resources declared in
+   * a config file. Plugins built before this field existed don't send it.
+   */
+  promptOnApplyParameters?: string[];
 }
 
 export interface InitializeRequestData {
