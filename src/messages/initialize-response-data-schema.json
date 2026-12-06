@@ -54,6 +54,13 @@
             },
             "description": "Parameters that hold a list of items the resource manages (ex: the formulae and casks of homebrew, the node versions of nvm). Destroying the resource removes all of them, so before a destroy the CLI asks which items to remove, or whether to remove the resource itself. Plugins built before this field existed don't send it."
           },
+          "primaryParameters": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The optional parameters most people set (ex: the formulae and casks of homebrew). The CLI asks for them when the resource is applied by name (codify apply homebrew), and answers may be left empty; they are never asked for resources declared in a config file. Editors can show them before the other optional parameters. Plugins built before this field existed don't send it."
+          },
           "destroyItemsOnly": {
             "type": "boolean",
             "description": "The resource itself can't be destroyed (ex: apt, npm): destroying it only removes the items of destroyItemParameters, and the CLI doesn't offer to remove the resource itself."
