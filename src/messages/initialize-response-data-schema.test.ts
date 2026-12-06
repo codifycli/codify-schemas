@@ -78,18 +78,18 @@ describe('Get resources response data schema', () => {
     })).to.be.false;
   });
 
-  it('accepts promptOnApplyParameters', () => {
+  it('accepts primaryParameters', () => {
     const validate = ajv.compile(schema);
     expect(validate({
       resourceDefinitions: [
-        { type: 'homebrew', dependencies: [], promptOnApplyParameters: ['formulae', 'casks'] },
+        { type: 'homebrew', dependencies: [], primaryParameters: ['formulae', 'casks'] },
         { type: 'alias', dependencies: [] },
       ]
     })).to.be.true;
 
     expect(validate({
       resourceDefinitions: [
-        { type: 'homebrew', dependencies: [], promptOnApplyParameters: 'formulae' },
+        { type: 'homebrew', dependencies: [], primaryParameters: 'formulae' },
       ]
     })).to.be.false;
   });

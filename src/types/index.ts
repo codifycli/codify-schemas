@@ -360,11 +360,12 @@ export interface ResourceDefinition {
    */
   destroyItemsOnly?: boolean;
   /**
-   * Parameters the CLI asks for when the resource is applied by name (`codify apply homebrew`), even though they are
-   * optional (ex: `formulae` and `casks` of homebrew). Answers may be left empty. Never asked for resources declared in
-   * a config file. Plugins built before this field existed don't send it.
+   * The optional parameters most people set (ex: `formulae` and `casks` of homebrew). The CLI asks for them when the
+   * resource is applied by name (`codify apply homebrew`), and answers may be left empty; they are never asked for
+   * resources declared in a config file. Editors can show them before the other optional parameters. Plugins built
+   * before this field existed don't send it.
    */
-  promptOnApplyParameters?: string[];
+  primaryParameters?: string[];
 }
 
 export interface InitializeRequestData {
