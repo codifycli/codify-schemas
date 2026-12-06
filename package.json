@@ -16,6 +16,10 @@
   },
   "keywords": [],
   "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codifycli/codify-schemas.git"
+  },
   "license": "ISC",
   "dependencies": {
     "ajv": "^8.18.0"
