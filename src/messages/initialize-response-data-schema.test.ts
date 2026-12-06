@@ -39,42 +39,40 @@ describe('Get resources response data schema', () => {
     })).to.be.false;
   });
 
-  it('accepts supersededBy', () => {
+  it('accepts import settings', () => {
     const validate = ajv.compile(schema);
     expect(validate({
       resourceDefinitions: [
-        { type: 'alias', dependencies: [], supersededBy: 'aliases' },
+        { type: 'alias', dependencies: [], import: { supersededBy: 'aliases' } },
+        { type: 'action', dependencies: [], import: { disabled: true } },
         { type: 'aliases', dependencies: [] },
       ]
     })).to.be.true;
 
     expect(validate({
-      resourceDefinitions: [
-        { type: 'alias', dependencies: [], supersededBy: ['aliases'] },
-      ]
+      resourceDefinitions: [{ type: 'alias', dependencies: [], import: { supersededBy: ['aliases'] } }]
+    })).to.be.false;
+    expect(validate({
+      resourceDefinitions: [{ type: 'alias', dependencies: [], import: { preventImport: true } }]
     })).to.be.false;
   });
 
-  it('accepts destroyItemParameters', () => {
+  it('accepts destroy settings', () => {
     const validate = ajv.compile(schema);
     expect(validate({
       resourceDefinitions: [
-        { type: 'homebrew', dependencies: [], destroyItemParameters: ['formulae', 'casks'] },
-        { type: 'apt', dependencies: [], destroyItemParameters: ['install'], destroyItemsOnly: true },
+        { type: 'homebrew', dependencies: [], destroy: { itemParameters: ['formulae', 'casks'] } },
+        { type: 'apt', dependencies: [], destroy: { mode: 'itemsOnly', itemParameters: ['install'] } },
+        { type: 'npm-login', dependencies: [], destroy: { mode: 'never' } },
         { type: 'alias', dependencies: [] },
       ]
     })).to.be.true;
 
     expect(validate({
-      resourceDefinitions: [
-        { type: 'homebrew', dependencies: [], destroyItemParameters: 'formulae' },
-      ]
+      resourceDefinitions: [{ type: 'homebrew', dependencies: [], destroy: { itemParameters: 'formulae' } }]
     })).to.be.false;
-
     expect(validate({
-      resourceDefinitions: [
-        { type: 'apt', dependencies: [], destroyItemParameters: ['install'], destroyItemsOnly: 'yes' },
-      ]
+      resourceDefinitions: [{ type: 'apt', dependencies: [], destroy: { mode: 'items' } }]
     })).to.be.false;
   });
 

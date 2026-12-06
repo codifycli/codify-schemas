@@ -31,7 +31,11 @@
           "operatingSystems": {
             "type": "array",
             "items": {
-              "enum": ["Darwin", "Linux", "Windows_NT"]
+              "enum": [
+                "Darwin",
+                "Linux",
+                "Windows_NT"
+              ]
             }
           },
           "linuxDistros": {
@@ -47,29 +51,50 @@
             },
             "description": "Types of resources that must exist for this resource to work (ex: homebrew, xcode-tools on macOS). The CLI adds a default config for every required type that is missing from the config. Plugins built before this field existed don't send it."
           },
-          "destroyItemParameters": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Parameters that hold a list of items the resource manages (ex: the formulae and casks of homebrew, the node versions of nvm). Destroying the resource removes all of them, so before a destroy the CLI asks which items to remove, or whether to remove the resource itself. Plugins built before this field existed don't send it."
-          },
           "primaryParameters": {
             "type": "array",
             "items": {
               "type": "string"
             },
-            "description": "The optional parameters most people set (ex: the formulae and casks of homebrew). The CLI asks for them when the resource is applied by name (codify apply homebrew), and answers may be left empty; they are never asked for resources declared in a config file. Editors can show them before the other optional parameters. Plugins built before this field existed don't send it."
+            "description": "The optional parameters most people set (ex: the formulae and casks of homebrew). Required parameters count as primary too and aren't listed. The CLI asks for them when the resource is applied by name (codify apply homebrew), and answers may be left empty; they are never asked for resources declared in a config file. Editors show them before the other optional parameters."
           },
-          "destroyItemsOnly": {
-            "type": "boolean",
-            "description": "The resource itself can't be destroyed (ex: apt, npm): destroying it only removes the items of destroyItemParameters, and the CLI doesn't offer to remove the resource itself."
+          "import": {
+            "type": "object",
+            "description": "How the resource is imported (codify import, codify init, codify refresh).",
+            "properties": {
+              "disabled": {
+                "type": "boolean",
+                "description": "The resource can't be imported (ex: action)."
+              },
+              "supersededBy": {
+                "type": "string",
+                "description": "The type of another resource that manages the same system state as this one (ex: alias is superseded by aliases). This resource is skipped when both are imported automatically (init / import all). It can still be imported, planned and destroyed directly."
+              }
+            },
+            "additionalProperties": false
           },
-          "supersededBy": {
-            "type": "string",
-            "description": "The type of another resource that manages the same system state as this one (ex: alias is superseded by aliases). This resource is skipped when both are imported automatically (init / import all)."
+          "destroy": {
+            "type": "object",
+            "description": "How the resource is destroyed (codify destroy).",
+            "properties": {
+              "mode": {
+                "enum": [
+                  "resource",
+                  "itemsOnly",
+                  "never"
+                ],
+                "description": "resource (default): the resource itself is removed. itemsOnly: the resource can't be removed itself (ex: apt, npm), destroying it removes the items of itemParameters. never: the resource can't be destroyed."
+              },
+              "itemParameters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Parameters that hold a list of items the resource manages (ex: the formulae and casks of homebrew, the node versions of nvm). Before a destroy the CLI asks which items to remove, or whether to remove the resource itself."
+              }
+            },
+            "additionalProperties": false
           }
-
         },
         "required": [
           "type",
@@ -78,5 +103,7 @@
       }
     }
   },
-  "required": ["resourceDefinitions"]
+  "required": [
+    "resourceDefinitions"
+  ]
 }
