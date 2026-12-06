@@ -39,33 +39,6 @@
         "description": "The Linux distros the resource is compatible with"
       }
     },
-    "import": {
-      "type": "object",
-      "properties": {
-        "requiredProperties": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "importAndDestroy": {
-      "type": "object",
-      "properties": {
-        "requiredParameters": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "A list of properties that are required for importing and destroying a resource"
-        },
-        "preventImport": {
-          "type": "boolean",
-          "description": "Controls whether a resource can be imported. For example: action resources cannot be imported"
-        }
-      }
-    },
     "sensitiveParameters": {
       "type": "array",
       "items": {
@@ -75,53 +48,81 @@
     "allowMultiple": {
       "type": "boolean"
     },
-    "defaultConfig": {
+    "refreshInput": {
       "type": "object",
-      "description": "The default config that should be added. This prefills some parameters for the user to make it easier for them"
-    },
-    "exampleConfigs": {
-      "type": "object",
-      "description": "Some example configs. This makes it for the user."
-    },
-    "category": {
-      "enum": [
-        "package-managers",
-        "languages-runtimes",
-        "editors-ides",
-        "ai-tools",
-        "git-github",
-        "shell-files",
-        "ssh",
-        "cloud-infrastructure",
-        "containers-vms",
-        "mobile-development",
-        "macos-system",
-        "projects-scripts",
-        "utilities"
+      "description": "How the resource is refreshed from a partial config (import, refresh and destroy).",
+      "properties": {
+        "requiredParameters": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Parameters the user must give before the resource can be imported or destroyed (ex: alias for the alias resource). Null when nothing is required."
+        }
+      },
+      "required": [
+        "requiredParameters"
       ],
-      "description": "The category the resource is listed under in the registry (codifycli.com/resources)"
+      "additionalProperties": false
     },
-    "keywords": {
-      "type": "array",
-      "items": {
-        "type": "string"
+    "registry": {
+      "type": "object",
+      "description": "Information for the resource registry and editors. The CLI doesn't use it.",
+      "properties": {
+        "defaultConfig": {
+          "type": "object",
+          "description": "The default config that should be added. This prefills some parameters for the user to make it easier for them"
+        },
+        "exampleConfigs": {
+          "type": "object",
+          "description": "Some example configs. This makes it for the user."
+        },
+        "category": {
+          "enum": [
+            "package-managers",
+            "languages-runtimes",
+            "editors-ides",
+            "ai-tools",
+            "git-github",
+            "shell-files",
+            "ssh",
+            "cloud-infrastructure",
+            "containers-vms",
+            "mobile-development",
+            "macos-system",
+            "projects-scripts",
+            "utilities"
+          ],
+          "description": "The category the resource is listed under in the registry (codifycli.com/resources)"
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Search terms for the registry that aren't in the type or the description (ex: node, python, version-manager)"
+        },
+        "homepage": {
+          "type": "string",
+          "description": "The website of the tool the resource installs or configures"
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Resource types that do the same job (ex: fnm for nvm). Shown on the resource's registry page"
+        }
       },
-      "description": "Search terms for the registry that aren't in the type or the description (ex: node, python, version-manager)"
-    },
-    "homepage": {
-      "type": "string",
-      "description": "The website of the tool the resource installs or configures"
-    },
-    "alternatives": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Resource types that do the same job (ex: fnm for nvm). Shown on the resource's registry page"
+      "additionalProperties": false
     }
   },
   "required": [
     "type",
-    "plugin"
+    "plugin",
+    "refreshInput"
   ]
 }

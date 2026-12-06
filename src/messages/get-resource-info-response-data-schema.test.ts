@@ -48,12 +48,8 @@ describe('Get resources response data schema', () => {
         ],
 
       },
-      import: {
+      refreshInput: {
         requiredParameters: ['plugin'],
-      },
-      importAndDestroy: {
-        preventImport: true,
-        requiredParameters: ['plugin']
       },
       allowMultiple: true,
       sensitiveParameters: [],
@@ -93,11 +89,7 @@ describe('Get resources response data schema', () => {
           "typeB"
         ]
       },
-      import: {
-        requiredParameters: ['plugin'],
-      },
-      importAndDestroy: {
-        preventImport: true,
+      refreshInput: {
         requiredParameters: ['plugin'],
       },
       allowMultiple: false,
@@ -149,24 +141,37 @@ describe('Get resources response data schema', () => {
   })
 
 
-  it('accepts registry metadata (1.10.0)', () => {
+  it('accepts registry metadata', () => {
     const validate = ajv.compile(schema);
     const data: GetResourceInfoResponseData = {
       type: 'nvm',
       plugin: 'default',
       allowMultiple: false,
-      category: ResourceCategory.LANGUAGES_RUNTIMES,
-      keywords: ['node', 'version-manager'],
-      homepage: 'https://github.com/nvm-sh/nvm',
-      alternatives: ['fnm', 'asdf'],
+      refreshInput: { requiredParameters: null },
+      registry: {
+        category: ResourceCategory.LANGUAGES_RUNTIMES,
+        keywords: ['node', 'version-manager'],
+        homepage: 'https://github.com/nvm-sh/nvm',
+        alternatives: ['fnm', 'asdf'],
+        defaultConfig: { nodeVersions: ['lts'] },
+      },
     };
     expect(validate(data)).to.be.true;
   })
 
-  it('rejects unknown categories', () => {
+  it('rejects invalid registry metadata', () => {
     const validate = ajv.compile(schema);
-    expect(validate({ type: 'nvm', plugin: 'default', category: 'node' })).to.be.false;
-    expect(validate({ type: 'nvm', plugin: 'default', keywords: 'node' })).to.be.false;
+    const base = { type: 'nvm', plugin: 'default', refreshInput: { requiredParameters: null } };
+    expect(validate({ ...base, registry: { category: 'node' } })).to.be.false;
+    expect(validate({ ...base, registry: { keywords: 'node' } })).to.be.false;
+    // Registry fields belong under registry
+    expect(validate({ ...base, registry: { unknown: true } })).to.be.false;
+  })
+
+  it('requires refreshInput', () => {
+    const validate = ajv.compile(schema);
+    expect(validate({ type: 'nvm', plugin: 'default' })).to.be.false;
+    expect(validate({ type: 'nvm', plugin: 'default', refreshInput: { requiredParameters: ['a'] } })).to.be.true;
   })
 
 })

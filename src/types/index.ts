@@ -241,31 +241,42 @@ export enum ResourceCategory {
   UTILITIES = 'utilities',
 }
 
-export interface GetResourceInfoResponseData {
-  plugin: string;
-  type: string;
-  schema?: Record<string, unknown>;
-  dependencies?: string[];
+export type ResourceDestroyMode = 'resource' | 'itemsOnly' | 'never';
+
+/** How a resource is imported (codify import, codify init, codify refresh). */
+export interface ResourceImportInfo {
+  /** The resource can't be imported (ex: action). */
+  disabled?: boolean;
   /**
-   * @deprecated: Use import and destroy instead.
+   * The type of another resource that manages the same system state as this one (ex: `alias` is superseded by
+   * `aliases`). When both are imported automatically (init / import all), this resource is skipped to avoid
+   * importing the same state twice. It can still be imported, planned and destroyed directly.
    */
-  import?: {
-    requiredParameters: string[] | null;
-  },
-  operatingSystems?: OS[];
-  linuxDistros?: LinuxDistro[];
-  importAndDestroy?: {
-    requiredParameters: string[] | null;
-    preventImport?: boolean;
-  },
-  sensitiveParameters?: string[];
-  allowMultiple: boolean;
+  supersededBy?: string;
+}
+
+/** How a resource is destroyed (codify destroy). */
+export interface ResourceDestroyInfo {
+  /**
+   * `resource` (default): the resource itself is removed. `itemsOnly`: the resource can't be removed itself (ex: apt,
+   * npm), destroying it removes the items of {@link itemParameters}. `never`: the resource can't be destroyed.
+   */
+  mode?: ResourceDestroyMode;
+  /**
+   * Parameters that hold a list of items the resource manages (ex: `formulae` and `casks` of homebrew, `nodeVersions`
+   * of nvm). Before a destroy the CLI asks which items to remove, or whether to remove the resource itself.
+   */
+  itemParameters?: string[];
+}
+
+/** Information for the resource registry and editors. The CLI doesn't use it. */
+export interface ResourceRegistryInfo {
   defaultConfig?: Record<string, unknown>;
   exampleConfigs?: {
     example1?: Record<string, unknown>;
     example2?: Record<string, unknown>;
   };
-  /** Category in the registry. Plugins built before 1.10.0 don't send it. */
+  /** Category in the registry */
   category?: ResourceCategory;
   /** Search terms for the registry that aren't in the type or the description (ex: node, version-manager) */
   keywords?: string[];
@@ -273,6 +284,26 @@ export interface GetResourceInfoResponseData {
   homepage?: string;
   /** Resource types that do the same job (ex: fnm for nvm) */
   alternatives?: string[];
+}
+
+export interface GetResourceInfoResponseData {
+  plugin: string;
+  type: string;
+  schema?: Record<string, unknown>;
+  dependencies?: string[];
+  operatingSystems?: OS[];
+  linuxDistros?: LinuxDistro[];
+  sensitiveParameters?: string[];
+  allowMultiple: boolean;
+  /** How the resource is refreshed from a partial config (import, refresh and destroy). */
+  refreshInput: {
+    /**
+     * Parameters the user must give before the resource can be imported or destroyed (ex: `alias` for the alias
+     * resource). Null when nothing is required.
+     */
+    requiredParameters: string[] | null;
+  };
+  registry?: ResourceRegistryInfo;
 }
 
 export interface MatchRequestData {
@@ -337,35 +368,20 @@ export interface ResourceDefinition {
   linuxDistros?: LinuxDistro[];
   sensitiveParameters?: string[];
   /**
-   * The type of another resource that manages the same system state as this one (ex: `alias` is superseded by
-   * `aliases`). When both are imported automatically (init / import all), this resource is skipped to avoid
-   * importing the same state twice. It can still be imported, planned and destroyed directly.
-   */
-  supersededBy?: string;
-  /**
    * Types of resources that must exist for this resource to work (ex: `homebrew`, `xcode-tools` on macOS). Unlike
    * `dependencies`, which only orders resources that are in the config, the CLI adds a default config for every
-   * required type that is missing. Plugins built before this field existed don't send it.
+   * required type that is missing.
    */
   requires?: string[];
   /**
-   * Parameters that hold a list of items the resource manages (ex: `formulae` and `casks` of homebrew, `nodeVersions`
-   * of nvm). Destroying the resource removes all of them, so before a destroy the CLI asks which items to remove, or
-   * whether to remove the resource itself. Plugins built before this field existed don't send it.
-   */
-  destroyItemParameters?: string[];
-  /**
-   * The resource itself can't be destroyed (ex: apt, npm): destroying it only removes the items of
-   * {@link destroyItemParameters}, and the CLI doesn't offer to remove the resource itself.
-   */
-  destroyItemsOnly?: boolean;
-  /**
-   * The optional parameters most people set (ex: `formulae` and `casks` of homebrew). The CLI asks for them when the
-   * resource is applied by name (`codify apply homebrew`), and answers may be left empty; they are never asked for
-   * resources declared in a config file. Editors can show them before the other optional parameters. Plugins built
-   * before this field existed don't send it.
+   * The optional parameters most people set (ex: `formulae` and `casks` of homebrew). Required parameters count as
+   * primary too and aren't listed. The CLI asks for them when the resource is applied by name (`codify apply
+   * homebrew`), and answers may be left empty; they are never asked for resources declared in a config file. Editors
+   * show them before the other optional parameters.
    */
   primaryParameters?: string[];
+  import?: ResourceImportInfo;
+  destroy?: ResourceDestroyInfo;
 }
 
 export interface InitializeRequestData {
