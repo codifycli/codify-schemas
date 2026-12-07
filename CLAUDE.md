@@ -140,7 +140,7 @@ Resource schemas are defined in `src/schemastore/codify-schema.json` and uploade
 3. Upserts into `registry_resources` table
 4. Extracts parameters and upserts into `registry_resource_parameters` table
 
-Requires environment variables: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
+Requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, from the environment or the repository's `.env` (gitignored; `codify-infrastructure/scripts/deploy-secrets/local.mjs` writes it from the deploy `.env`)
 
 ## Key Concepts
 

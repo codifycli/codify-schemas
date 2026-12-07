@@ -1,8 +1,10 @@
 import dotenv from 'dotenv'
+import { fileURLToPath } from 'node:url'
 import CodifySchema from '../src/schemastore/codify-schema.json' with {type: 'json'}
 import {createClient} from "@supabase/supabase-js";
 
-dotenv.config({ path: '../.env' })
+// The repository's .env (written by codify-infrastructure/scripts/deploy-secrets/local.mjs), whatever the working directory
+dotenv.config({ path: fileURLToPath(new URL('../.env', import.meta.url)) })
 
 /**
  * This is an upload script to upload new resources. Update the codify-schema.json file and
