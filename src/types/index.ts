@@ -228,6 +228,7 @@ export interface GetResourceInfoRequestData {
 export enum ResourceCategory {
   PACKAGE_MANAGERS = 'package-managers',
   LANGUAGES_RUNTIMES = 'languages-runtimes',
+  BUILD_TOOLS = 'build-tools',
   EDITORS_IDES = 'editors-ides',
   AI_TOOLS = 'ai-tools',
   GIT_GITHUB = 'git-github',
@@ -235,8 +236,9 @@ export enum ResourceCategory {
   SSH = 'ssh',
   CLOUD_INFRASTRUCTURE = 'cloud-infrastructure',
   CONTAINERS_VMS = 'containers-vms',
+  DATABASES = 'databases',
   MOBILE_DEVELOPMENT = 'mobile-development',
-  MACOS_SYSTEM = 'macos-system',
+  SYSTEM_DESKTOP = 'system-desktop',
   PROJECTS_SCRIPTS = 'projects-scripts',
   UTILITIES = 'utilities',
 }
