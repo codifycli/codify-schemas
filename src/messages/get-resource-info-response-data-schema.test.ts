@@ -159,6 +159,17 @@ describe('Get resources response data schema', () => {
     expect(validate(data)).to.be.true;
   })
 
+  it('accepts every ResourceCategory and nothing else', () => {
+    const validate = ajv.compile(schema);
+    const base = { type: 'nvm', plugin: 'default', refreshInput: { requiredParameters: null } };
+    for (const category of Object.values(ResourceCategory)) {
+      expect(validate({ ...base, registry: { category } }), category).to.be.true;
+    }
+
+    expect(schema.properties.registry.properties.category.enum).toEqual(Object.values(ResourceCategory));
+    expect(validate({ ...base, registry: { category: 'macos-system' } })).to.be.false;
+  })
+
   it('rejects invalid registry metadata', () => {
     const validate = ajv.compile(schema);
     const base = { type: 'nvm', plugin: 'default', refreshInput: { requiredParameters: null } };

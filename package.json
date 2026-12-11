@@ -1,6 +1,6 @@
 {
   "name": "@codifycli/schemas",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "JSON Schemas and types that govern the message format and Codify config formats for Codify",
   "type": "module",
   "main": "dist/index.js",

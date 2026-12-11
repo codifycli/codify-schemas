@@ -84,6 +84,7 @@
           "enum": [
             "package-managers",
             "languages-runtimes",
+            "build-tools",
             "editors-ides",
             "ai-tools",
             "git-github",
@@ -91,8 +92,9 @@
             "ssh",
             "cloud-infrastructure",
             "containers-vms",
+            "databases",
             "mobile-development",
-            "macos-system",
+            "system-desktop",
             "projects-scripts",
             "utilities"
           ],
