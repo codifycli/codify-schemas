@@ -1,6 +1,7 @@
 import schema from './resource-schema.json';
 import { describe, it, expect } from 'vitest'
 import Ajv from 'ajv'
+import { LinuxDistro } from './types/index.js';
 
 const ajv = new Ajv({
    strict: true,
@@ -35,6 +36,15 @@ describe("Resource schema tests", () => {
       expect(validate({ type: "type", dependsOn: ["item1", "item1"] })).to.be.false;
       expect(validate({ type: "type", dependsOn: "item1" })).to.be.false;
       expect(validate({ type: "type", dependsOn: [6] })).to.be.false;
+   })
+
+   it("distro accepts the family filters and every LinuxDistro value", () => {
+      const validate = ajv.compile(schema);
+      for (const distro of Object.values(LinuxDistro)) {
+         expect(validate({ type: "type", distro: [distro] })).to.be.true;
+      }
+      expect(validate({ type: "type", distro: ["arch-based", "debian-based", "rpm-based"] })).to.be.true;
+      expect(validate({ type: "type", distro: ["arch-linux"] })).to.be.false;
    })
 
    it("os supports linux, macOS, and windows", () => {

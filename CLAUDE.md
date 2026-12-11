@@ -154,7 +154,7 @@ Resources declare dependencies via `dependsOn` array containing resource identif
 ### Operating System Support
 Resources specify OS compatibility:
 - `ResourceOs` enum: LINUX | MACOS | WINDOWS
-- `LinuxDistro` enum: Comprehensive distro list (debian, ubuntu, fedora, arch, alpine, etc.)
+- `LinuxDistro` enum: the family filters (`debian-based`, `rpm-based`, `arch-based`, matched by the CLI) and distro ids from `/etc/os-release` (debian, ubuntu, fedora, arch, endeavouros, alpine, etc.)
 - `OS` enum: Node.js platform values (Darwin | Linux | Windows_NT)
 
 ### Sensitive Parameters

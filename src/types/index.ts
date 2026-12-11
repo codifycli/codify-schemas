@@ -441,6 +441,7 @@ export enum OS {
 export enum LinuxDistro {
   DEBIAN_BASED = 'debian-based',
   RPM_BASED = 'rpm-based',
+  ARCH_BASED = 'arch-based',
   ARCH = 'arch',
   CENTOS = 'centos',
   DEBIAN = 'debian',
@@ -452,6 +453,9 @@ export enum LinuxDistro {
   OPENSUSE = 'opensuse',
   SUSE = 'sles',
   MANJARO = 'manjaro',
+  ENDEAVOUROS = 'endeavouros',
+  CACHYOS = 'cachyos',
+  GARUDA = 'garuda',
   MINT = 'linuxmint',
   POP_OS = 'pop',
   ELEMENTARY_OS = 'elementary',

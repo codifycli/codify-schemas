@@ -34,6 +34,8 @@
         "enum": [
           "debian-based",
           "rpm-based",
+
+          "arch-based",
           "arch",
           "centos",
           "debian",
@@ -45,6 +47,9 @@
           "opensuse",
           "sles",
           "manjaro",
+          "endeavouros",
+          "cachyos",
+          "garuda",
           "linuxmint",
           "pop",
           "elementary",
