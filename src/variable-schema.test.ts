@@ -48,6 +48,8 @@ describe('Variable schema tests', () => {
     expect(validator({ type: 'variable', name: 'token', sensitive: true })).to.be.true;
     expect(validator({ type: 'variable', name: 'tools', valueType: 'multiEnum', options: ['docker', 'kubectl'], default: ['docker'] })).to.be.true;
     expect(validator({ type: 'variable', name: 'apiName', default: '${{ projectName }}-api' })).to.be.true;
+    expect(validator({ type: 'variable', name: 'projectDir', valueType: 'directory', default: '~/projects/${{ projectName }}' })).to.be.true;
+    expect(validator({ type: 'variable', name: 'keyFile', valueType: 'file' })).to.be.true;
   })
 
   it('accepts a label with any text (the name stays the identifier)', () => {
