@@ -55,6 +55,10 @@ export enum VariableValueType {
   BOOLEAN = 'boolean',
   ENUM = 'enum',
   MULTI_ENUM = 'multiEnum',
+  // Text asked with suggestions of the folders under what is typed
+  DIRECTORY = 'directory',
+  // Text asked with suggestions of the files and folders under what is typed
+  FILE = 'file',
 }
 
 export interface VariableConfig extends Config {

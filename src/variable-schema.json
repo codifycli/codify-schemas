@@ -17,14 +17,16 @@
       "pattern": "^(?!any$)[\\w-]+$"
     },
     "valueType": {
-      "description": "The type of the value. Defaults to text",
+      "description": "The type of the value. Defaults to text. directory and file are text that is asked with suggestions of the folders (directory) or files and folders (file) under what is typed",
       "type": "string",
       "enum": [
         "text",
         "number",
         "boolean",
         "enum",
-        "multiEnum"
+        "multiEnum",
+        "directory",
+        "file"
       ]
     },
     "label": {
