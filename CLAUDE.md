@@ -85,6 +85,7 @@ resource schema of the schemastore file.
 - Apply: Execute planned changes
 - Import: Discover existing system resources
 - Match: Find matching resource in array
+- Suggest: Values for a parameter from the user's machine while it is being written (installed versions, files under a path, the other parameters being edited). Plugin command `suggest`
 - Get Resource Info: Query resource metadata
 - Command Request/Response: Execute commands (sudo/interactive)
 - Set Verbosity, Press Key to Continue, Error Response, Empty Response

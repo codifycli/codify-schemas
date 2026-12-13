@@ -15,6 +15,8 @@ import ImportRequestDataSchemaJson from './messages/import-request-data-schema.j
 import ImportResponseDataSchemaJson from './messages/import-response-data-schema.json' with {type: 'json'};
 import FindInstancesRequestDataSchemaJson from './messages/find-instances-request-data-schema.json' with {type: 'json'};
 import FindInstancesResponseDataSchemaJson from './messages/find-instances-response-data-schema.json' with {type: 'json'};
+import SuggestRequestDataSchemaJson from './messages/suggest-request-data-schema.json' with {type: 'json'};
+import SuggestResponseDataSchemaJson from './messages/suggest-response-data-schema.json' with {type: 'json'};
 import MatchRequestDataSchemaJson from './messages/match-request-data-schema.json' with {type: 'json'};
 import MatchResponseDataSchemaJson from './messages/match-response-data-schema.json' with {type: 'json'};
 import PlanRequestDataSchemaJson from './messages/plan-request-data-schema.json' with {type: 'json'};
@@ -50,6 +52,8 @@ export const ImportRequestDataSchema: SchemaObject = ImportRequestDataSchemaJson
 export const ImportResponseDataSchema: SchemaObject = ImportResponseDataSchemaJson;
 export const FindInstancesRequestDataSchema: SchemaObject = FindInstancesRequestDataSchemaJson;
 export const FindInstancesResponseDataSchema: SchemaObject = FindInstancesResponseDataSchemaJson;
+export const SuggestRequestDataSchema: SchemaObject = SuggestRequestDataSchemaJson;
+export const SuggestResponseDataSchema: SchemaObject = SuggestResponseDataSchemaJson;
 export const MatchRequestDataSchema: SchemaObject = MatchRequestDataSchemaJson;
 export const MatchResponseDataSchema: SchemaObject = MatchResponseDataSchemaJson;
 export const PlanRequestDataSchema: SchemaObject = PlanRequestDataSchemaJson;

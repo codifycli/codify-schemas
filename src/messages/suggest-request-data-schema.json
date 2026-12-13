@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "https://www.codifycli.com/suggest-request-data-schema.json",
+  "title": "Suggest Request Schema Data",
+  "description": "Suggestions for the value of a parameter while the user is writing it (a prompt in the CLI, the dashboard's editor when a CLI is connected). They come from the user's machine: versions installed, files and folders under a path, values of the other parameters being edited.",
+  "type": "object",
+  "properties": {
+    "core": {
+      "$ref": "resource-schema.json"
+    },
+    "parameter": {
+      "type": "string",
+      "description": "The top level parameter the suggestions are for (ex: global).",
+      "minLength": 1
+    },
+    "query": {
+      "type": "string",
+      "description": "What the user typed so far. Empty when the field was just focused."
+    },
+    "parameters": {
+      "type": "object",
+      "description": "The other parameters of the resource as they are being edited, so suggestions can depend on them (ex: the versions typed into nodeVersions for global)."
+    }
+  },
+  "required": ["core", "parameter", "query"]
+}
