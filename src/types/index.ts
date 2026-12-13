@@ -346,6 +346,22 @@ export interface FindInstancesResponseData {
   result: Array<ResourceJson>;
 }
 
+/** Suggestions for a parameter's value from the user's machine. See suggest-request-data-schema.json. */
+export interface SuggestRequestData {
+  core: ResourceConfig;
+  /** The top level parameter (ex: global) */
+  parameter: string;
+  /** What the user typed so far, empty when the field was just focused */
+  query: string;
+  /** The other parameters of the resource as they are being edited */
+  parameters?: Record<string, unknown>;
+}
+
+export interface SuggestResponseData {
+  /** Values to offer, best first */
+  suggestions: string[];
+}
+
 export interface ApplyRequestData {
   planId?: string;
   plan?: {

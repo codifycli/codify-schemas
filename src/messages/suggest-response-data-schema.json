@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "https://www.codifycli.com/suggest-response-data-schema.json",
+  "title": "Suggest Response Schema Data",
+  "type": "object",
+  "properties": {
+    "suggestions": {
+      "type": "array",
+      "description": "Values to offer, best first. Empty when the resource has nothing to suggest for the parameter.",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": ["suggestions"]
+}
