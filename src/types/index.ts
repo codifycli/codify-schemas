@@ -368,6 +368,33 @@ export interface SuggestResponseData {
   suggestions: string[];
 }
 
+/**
+ * Expands a virtual resource (ex: node) into the resources that install or remove it on this machine. See
+ * resolve-request-data-schema.json.
+ */
+export interface ResolveRequestData {
+  /** The virtual resource, with variables already substituted */
+  resource: ResourceJson;
+  /** apply: what to plan so it gets installed. destroy: what holds the items it matches, so they can be removed */
+  intent: 'apply' | 'destroy';
+  /** The project's resources whose type is one of the virtual resource's providers */
+  declared: Array<ResourceJson>;
+}
+
+export interface ResolvedResource extends ResourceJson {
+  /** Why this resource was chosen, for the user (ex: fnm is installed) */
+  reason?: string;
+}
+
+export interface ResolveResponseData {
+  /** What is already installed and needs nothing (ex: { item: 'node', by: '24.1.0 (mise)' }) */
+  satisfied: Array<{ item: string; by: string }>;
+  /** The resources to plan in place of the virtual resource. One that matches a declared resource is merged into it */
+  resources: Array<ResolvedResource>;
+  /** Shown as plan warnings */
+  notes?: string[];
+}
+
 export interface ApplyRequestData {
   planId?: string;
   plan?: {
@@ -406,6 +433,13 @@ export interface ResourceDefinition {
   primaryParameters?: string[];
   import?: ResourceImportInfo;
   destroy?: ResourceDestroyInfo;
+  /**
+   * A virtual resource (ex: node) installs nothing itself. Before planning, the CLI sends it a resolve request and plans
+   * the resources it answers with (ex: nvm with Node 22 added) instead.
+   */
+  virtual?: boolean;
+  /** Virtual resources only: the types it can resolve to (ex: nvm, fnm, mise-tool) */
+  providers?: string[];
 }
 
 export interface InitializeRequestData {

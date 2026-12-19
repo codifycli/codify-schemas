@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "https://www.codifycli.com/resolve-response-data-schema.json",
+  "title": "Resolve Response Schema Data",
+  "type": "object",
+  "properties": {
+    "satisfied": {
+      "type": "array",
+      "description": "What is already installed and needs nothing (ex: { item: node, by: 24.1.0 (mise) }). Empty when something has to be installed.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "description": "What is installed: the virtual resource's type, or one item of it (ex: slack for an application list)."
+          },
+          "by": {
+            "type": "string",
+            "description": "What provides it, for the user (ex: 24.1.0 (mise))."
+          }
+        },
+        "required": ["item", "by"],
+        "additionalProperties": false
+      }
+    },
+    "resources": {
+      "type": "array",
+      "description": "The resources to plan in place of the virtual resource. A resource that matches one the project declares is merged into it (the declared values win).",
+      "items": {
+        "type": "object",
+        "properties": {
+          "core": {
+            "$ref": "resource-schema.json"
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why this resource was chosen, for the user (ex: fnm is installed, nvm is the default on macOS)."
+          }
+        },
+        "required": ["core", "parameters"]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "description": "Things the user should know, shown as plan warnings (ex: Node 24 is installed with mise but node on PATH is 20).",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": ["satisfied", "resources"]
+}
