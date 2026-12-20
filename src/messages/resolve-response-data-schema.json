@@ -19,7 +19,10 @@
             "description": "What provides it, for the user (ex: 24.1.0 (mise))."
           }
         },
-        "required": ["item", "by"],
+        "required": [
+          "item",
+          "by"
+        ],
         "additionalProperties": false
       }
     },
@@ -40,7 +43,10 @@
             "description": "Why this resource was chosen, for the user (ex: fnm is installed, nvm is the default on macOS)."
           }
         },
-        "required": ["core", "parameters"]
+        "required": [
+          "core",
+          "parameters"
+        ]
       }
     },
     "notes": {
@@ -49,7 +55,86 @@
       "items": {
         "type": "string"
       }
+    },
+    "choices": {
+      "type": "array",
+      "description": "Destroy only: everything the resources can remove, so the user can choose (ex: every Node.js version in nvm and in mise). The selected items are the ones the config matches, and they are also in resources, for CLIs that don't ask.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "object",
+            "description": "The resource holding the items, without them (ex: nvm, or mise-tool with tool: node).",
+            "properties": {
+              "core": {
+                "$ref": "resource-schema.json"
+              },
+              "parameters": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "core",
+              "parameters"
+            ]
+          },
+          "parameter": {
+            "type": "string",
+            "description": "The parameter that lists the items (ex: nodeVersions).",
+            "minLength": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "description": "The item as the resource lists it (ex: 26.1.0)."
+                },
+                "label": {
+                  "type": "string",
+                  "description": "How to show it. Defaults to the value."
+                },
+                "selected": {
+                  "type": "boolean",
+                  "description": "The config matches it: selected by default, and removed by runs that don't ask (-y)."
+                }
+              },
+              "required": [
+                "value",
+                "selected"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "resource",
+          "parameter",
+          "items"
+        ]
+      }
+    },
+    "unmanaged": {
+      "type": "array",
+      "description": "Destroy only: installs the plugin can't remove (ex: Node.js from apt), shown so the user knows they stay.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label"
+        ],
+        "additionalProperties": false
+      }
     }
   },
-  "required": ["satisfied", "resources"]
+  "required": [
+    "satisfied",
+    "resources"
+  ]
 }

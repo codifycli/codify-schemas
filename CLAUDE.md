@@ -86,7 +86,7 @@ resource schema of the schemastore file.
 - Import: Discover existing system resources
 - Match: Find matching resource in array
 - Suggest: Values for a parameter from the user's machine while it is being written (installed versions, files under a path, the other parameters being edited). Plugin command `suggest`
-- Resolve: Expands a virtual resource (`ResourceDefinition.virtual`, ex: node) into the resources that install it on this machine (ex: nvm with Node 22 added), or that hold what it matches for a destroy. `providers` lists the types it can resolve to; the CLI sends the project's resources of those types as `declared`. Plugin command `resolve`
+- Resolve: Expands a virtual resource (`ResourceDefinition.virtual`, ex: node) into the resources that install it on this machine (ex: nvm with Node 22 added), or that hold what it matches for a destroy. `providers` lists the types it can resolve to; the CLI sends the project's resources of those types as `declared`. For a destroy it can also answer `choices` (every item the resources can remove, `selected` when the config matches it) and `unmanaged` (installs it can't remove), so the CLI asks which to remove. Plugin command `resolve`
 - Get Resource Info: Query resource metadata
 - Command Request/Response: Execute commands (sudo/interactive)
 - Set Verbosity, Press Key to Continue, Error Response, Empty Response

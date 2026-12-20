@@ -393,6 +393,28 @@ export interface ResolveResponseData {
   resources: Array<ResolvedResource>;
   /** Shown as plan warnings */
   notes?: string[];
+  /**
+   * Destroy only: everything the resources can remove, for the user to choose (ex: every Node.js version in nvm and in
+   * mise). Selected items are what the config matches; they are also in `resources`, for CLIs that don't ask.
+   */
+  choices?: Array<ResolveChoice>;
+  /** Destroy only: installs the plugin can't remove (ex: Node.js from apt), shown so the user knows they stay */
+  unmanaged?: Array<{ label: string }>;
+}
+
+export interface ResolveChoice {
+  /** The resource holding the items, without them (ex: nvm, or mise-tool with tool: node) */
+  resource: ResourceJson;
+  /** The parameter that lists the items (ex: nodeVersions) */
+  parameter: string;
+  items: Array<{
+    /** The item as the resource lists it (ex: 26.1.0) */
+    value: string;
+    /** How to show it. Defaults to the value */
+    label?: string;
+    /** The config matches it: selected by default, and removed by runs that don't ask (-y) */
+    selected: boolean;
+  }>;
 }
 
 export interface ApplyRequestData {
