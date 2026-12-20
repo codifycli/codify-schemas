@@ -62,7 +62,6 @@
         "enum": [
           "debian-based",
           "rpm-based",
-
           "arch-based",
           "arch",
           "centos",
@@ -87,6 +86,11 @@
         ]
       },
       "uniqueItems": true
+    },
+    "target": {
+      "description": "Applied to every resource inside the template: \"windows\" (Windows itself), \"wsl\" (the WSL distro Codify uses) or \"wsl:<distro>\" (a WSL distro by name)",
+      "type": "string",
+      "pattern": "^(windows|wsl(:[\\w.-]+)?)$"
     },
     "when": {
       "description": "Only include the template if the condition matches. Keys are variable names and every key must match. Use \"any\" for alternatives",
