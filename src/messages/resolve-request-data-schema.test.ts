@@ -45,6 +45,17 @@ describe('Resolve request data schema', () => {
       resources: [{ core: { type: 'fnm' }, parameters: { nodeVersions: ['>=22'] }, reason: 'fnm is installed' }],
       notes: ['Your fnm default is 20'],
     })).to.be.true;
+    expect(validate({
+      satisfied: [],
+      resources: [{ core: { type: 'nvm' }, parameters: { nodeVersions: ['26.1.0'] } }],
+      choices: [{
+        resource: { core: { type: 'nvm' }, parameters: {} },
+        parameter: 'nodeVersions',
+        items: [{ value: '26.1.0', selected: true }, { value: '22.12.0', label: '22.12.0 (default)', selected: false }],
+      }],
+      unmanaged: [{ label: '20.11.1 (/usr/bin/node)' }],
+    })).to.be.true;
+    expect(validate({ satisfied: [], resources: [], choices: [{ resource: { core: { type: 'nvm' }, parameters: {} }, parameter: 'nodeVersions', items: [{ value: '26' }] }] })).to.be.false;
     expect(validate({ satisfied: [{ item: 'node' }], resources: [] })).to.be.false;
     expect(validate({ satisfied: [] })).to.be.false;
     expect(validate({ satisfied: [], resources: [{ parameters: {} }] })).to.be.false;
