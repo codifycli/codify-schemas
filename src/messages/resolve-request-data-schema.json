@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "https://www.codifycli.com/resolve-request-data-schema.json",
+  "title": "Resolve Request Schema Data",
+  "description": "Expands a virtual resource (ex: node) into the resources that install or remove it on this machine (ex: nvm with Node 22 added). Sent before planning, for resources whose definition has virtual: true.",
+  "type": "object",
+  "properties": {
+    "resource": {
+      "type": "object",
+      "description": "The virtual resource, with variables already substituted.",
+      "properties": {
+        "core": {
+          "$ref": "resource-schema.json"
+        },
+        "parameters": {
+          "type": "object"
+        }
+      },
+      "required": ["core", "parameters"]
+    },
+    "intent": {
+      "enum": ["apply", "destroy"],
+      "description": "apply: the resources to plan so the virtual resource is installed. destroy: the resources that hold what the virtual resource matches, so those items can be removed."
+    },
+    "declared": {
+      "type": "array",
+      "description": "The resources of the project whose type is one of the virtual resource's providers. A provider the user declares is preferred, and its settings are left to the user.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "core": {
+            "$ref": "resource-schema.json"
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "required": ["core", "parameters"]
+      }
+    }
+  },
+  "required": ["resource", "intent", "declared"]
+}

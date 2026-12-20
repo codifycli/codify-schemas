@@ -94,6 +94,17 @@
               }
             },
             "additionalProperties": false
+          },
+          "virtual": {
+            "type": "boolean",
+            "description": "A virtual resource (ex: node) installs nothing itself. Before planning, the CLI sends it a resolve request and plans the resources it answers with (ex: nvm with Node 22 added) instead."
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Virtual resources only: the types it can resolve to (ex: nvm, fnm, mise-tool). The CLI sends the project's resources of these types with the resolve request."
           }
         },
         "required": [
