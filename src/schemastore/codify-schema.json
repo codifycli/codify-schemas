@@ -61,6 +61,16 @@
             "type": "string",
             "pattern": "^([0-9]+)\\.([0-9]+)\\.([0-9]+)(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?(?:\\+[0-9A-Za-z-]+)?$"
           },
+          "exclude": {
+            "description": "Resources of the template to leave out: a type (\"ssh-add\" leaves out every ssh-add) or type.name for one of them (\"ssh-add.macos\"). Notices are left out with notice.<name>. Leaving out a resource that other resources of the template depend on is an error unless the config declares its own: list those too, or declare a replacement. Variables only used by what is left out are not asked",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][\\w-]*(\\.[\\w-]+)?$"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
           "dependsOn": {
             "description": "Applied to every resource inside the template",
             "type": "array",

@@ -57,6 +57,21 @@ describe('Template schema tests', () => {
     expect(validator({ type: 'template', source: 'nvm', os: ['solaris'] })).to.be.false;
   })
 
+  it('accepts exclude with types, type.name and notice.name', () => {
+    const validator = ajv.compile(schema);
+    expect(validator({ type: 'template', source: '@codify/github', exclude: ['ssh-config', 'ssh-add.macos', 'notice.github-ready'] })).to.be.true;
+
+    expect(validator({ type: 'template', source: '@codify/github', exclude: [] })).to.be.false;
+    expect(validator({ type: 'template', source: '@codify/github', exclude: ['ssh-config', 'ssh-config'] })).to.be.false;
+    expect(validator({ type: 'template', source: '@codify/github', exclude: ['ssh add'] })).to.be.false;
+    expect(validator({ type: 'template', source: '@codify/github', exclude: ['a.b.c'] })).to.be.false;
+    expect(validator({ type: 'template', source: '@codify/github', exclude: 'ssh-config' })).to.be.false;
+
+    const store = ajv.compile(codifySchema);
+    expect(store([{ type: 'template', source: '@codify/github', exclude: ['ssh-config'] }])).to.be.true;
+    expect(store([{ type: 'template', source: '@codify/github', exclude: [] }])).to.be.false;
+  })
+
   it('supports when and variables', () => {
     const validator = ajv.compile(schema);
     expect(validator({

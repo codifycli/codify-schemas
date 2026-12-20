@@ -88,6 +88,8 @@ export interface TemplateConfig extends Config {
   // Exact semver version of a registry template. Defaults to the latest version
   version?: string;
   name?: string;
+  // Resources of the template to leave out: a type ("ssh-add"), type.name ("ssh-add.macos") or notice.<name>
+  exclude?: string[];
   dependsOn?: string[];
   os?: Array<ResourceOs>;
   distro?: Array<LinuxDistro>;
