@@ -54,4 +54,14 @@ describe("Resource schema tests", () => {
       expect(validate({ type: "type", os: ["macOS"] })).to.be.true;
       expect(validate({ type: "type", os: ["macOS", "macOS"] })).to.be.false;
    })
+
+   it("target is windows, wsl or wsl:<distro>", () => {
+      const validate = ajv.compile(schema);
+      expect(validate({ type: "type", target: "windows" })).to.be.true;
+      expect(validate({ type: "type", target: "wsl" })).to.be.true;
+      expect(validate({ type: "type", target: "wsl:Ubuntu-24.04" })).to.be.true;
+      expect(validate({ type: "type", target: "wsl:" })).to.be.false;
+      expect(validate({ type: "type", target: "linux" })).to.be.false;
+      expect(validate({ type: "type", target: ["wsl"] })).to.be.false;
+   })
 });

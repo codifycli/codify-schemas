@@ -34,6 +34,7 @@ import PressKeyToContinueResponseDataSchemaJson from './messages/press-key-to-co
 import SetVerbosityRequestDataSchemaJson from './messages/set-verbosity-request-data-schema.json' with {type: 'json'};
 import EmptyResponseDataSchemaJson from './messages/empty-response-data-schema.json' with {type: 'json'};
 import ApplyNoteRequestDataSchemaJson from './messages/apply-note-request-data-schema.json' with {type: 'json'};
+import RebootRequestDataSchemaJson from './messages/reboot-request-data-schema.json' with {type: 'json'};
 
 // Declared with an explicit type instead of re-exporting the JSON imports directly. tsc drops the
 // `with {type: 'json'}` attribute when it emits declarations, so re-exported JSON imports produce a
@@ -73,6 +74,7 @@ export const PressKeyToContinueResponseDataSchema: SchemaObject = PressKeyToCont
 export const SetVerbosityRequestDataSchema: SchemaObject = SetVerbosityRequestDataSchemaJson;
 export const EmptyResponseDataSchema: SchemaObject = EmptyResponseDataSchemaJson;
 export const ApplyNoteRequestDataSchema: SchemaObject = ApplyNoteRequestDataSchemaJson;
+export const RebootRequestDataSchema: SchemaObject = RebootRequestDataSchemaJson;
 
 export * from './types/index.js';
 export * from './messages/commands.js';
