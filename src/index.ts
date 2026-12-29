@@ -35,6 +35,8 @@ import SetVerbosityRequestDataSchemaJson from './messages/set-verbosity-request-
 import EmptyResponseDataSchemaJson from './messages/empty-response-data-schema.json' with {type: 'json'};
 import ApplyNoteRequestDataSchemaJson from './messages/apply-note-request-data-schema.json' with {type: 'json'};
 import RebootRequestDataSchemaJson from './messages/reboot-request-data-schema.json' with {type: 'json'};
+import RunEventSchemaJson from './run/run-event-schema.json' with {type: 'json'};
+import RunMessageSchemaJson from './run/run-message-schema.json' with {type: 'json'};
 
 // Declared with an explicit type instead of re-exporting the JSON imports directly. tsc drops the
 // `with {type: 'json'}` attribute when it emits declarations, so re-exported JSON imports produce a
@@ -75,6 +77,9 @@ export const SetVerbosityRequestDataSchema: SchemaObject = SetVerbosityRequestDa
 export const EmptyResponseDataSchema: SchemaObject = EmptyResponseDataSchemaJson;
 export const ApplyNoteRequestDataSchema: SchemaObject = ApplyNoteRequestDataSchemaJson;
 export const RebootRequestDataSchema: SchemaObject = RebootRequestDataSchemaJson;
+export const RunEventSchema: SchemaObject = RunEventSchemaJson;
+export const RunMessageSchema: SchemaObject = RunMessageSchemaJson;
 
 export * from './types/index.js';
 export * from './messages/commands.js';
+export * from './run/types.js';

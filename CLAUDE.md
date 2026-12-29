@@ -51,6 +51,7 @@ src/
 │   ├── *-request-data-schema.json
 │   ├── *-response-data-schema.json
 │   └── commands.ts        # MessageCmd enum
+├── run/                   # Run protocol: a CLI run and the page showing it (types and schemas)
 ├── types/                 # TypeScript interfaces and enums
 │   └── index.ts          # All exported types
 ├── schemastore/          # IDE integration schema
@@ -96,6 +97,12 @@ resource schema of the schemastore file.
 - Get Resource Info: Query resource metadata
 - Command Request/Response: Execute commands (sudo/interactive)
 - Set Verbosity, Press Key to Continue, Error Response, Empty Response
+
+**Run protocol (src/run/):** how a CLI run started from the dashboard or the desktop app talks to the page showing it,
+instead of drawing in a terminal. `types.ts` documents it: `RunEvent` (CLI to page: progress, plan, requests, result),
+`RunMessage` (page to CLI: answers, queries, stop, cancel) and `RUN_PROTOCOL_VERSION`. Version 1 only grows: add event
+types, request kinds and optional fields, never change or remove one. `RunEventSchema` checks the shape loosely (unknown
+fields pass); `RunMessageSchema` is strict, the CLI ignores what doesn't match. Never put a secret in an event.
 
 **Schema Store:**
 - `codify-schema.json` - Comprehensive IDE integration schema combining all resource types
