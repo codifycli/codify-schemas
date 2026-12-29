@@ -24,6 +24,11 @@ npm test                    # Run all tests with vitest
 npm run prepublishOnly      # Compile TypeScript and prepare for publishing (runs `tsc`)
 ```
 
+### Releasing
+Bump `version` in `package.json` and `package-lock.json` in the pull request. Merging to main publishes a
+version that isn't on npm yet (`.github/workflows/publish.yaml`, tests first) and tags the commit `v<version>`; without a
+bump nothing is published. Betas: run "Publish to npm" by hand on the branch.
+
 ### Scripts
 ```bash
 npm run script:upload-plugin  # Upload resource schemas to Supabase registry
