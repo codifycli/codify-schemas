@@ -29,6 +29,18 @@
           "description": {
             "description": "An optional description of the codify project",
             "type": "string"
+          },
+          "windows": {
+            "description": "Settings for Windows machines",
+            "type": "object",
+            "properties": {
+              "distro": {
+                "description": "The WSL distro that resources with target \"wsl\" (and resources without a target that don't run on Windows) are applied to. Defaults to the default WSL distro when it is a full Linux distribution, else Codify installs Ubuntu",
+                "type": "string",
+                "pattern": "^[\\w.-]+$"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -98,7 +110,6 @@
               "enum": [
                 "debian-based",
                 "rpm-based",
-
                 "arch-based",
                 "arch",
                 "centos",
@@ -123,6 +134,11 @@
               ]
             },
             "uniqueItems": true
+          },
+          "target": {
+            "description": "Applied to every resource inside the template: \"windows\" (Windows itself), \"wsl\" (the WSL distro Codify uses) or \"wsl:<distro>\" (a WSL distro by name)",
+            "type": "string",
+            "pattern": "^(windows|wsl(:[\\w.-]+)?)$"
           },
           "when": {
             "description": "Only include the template if the condition matches. Keys are variable names and every key must match. Use \"any\" for alternatives",
@@ -679,7 +695,6 @@
               "enum": [
                 "debian-based",
                 "rpm-based",
-
                 "arch-based",
                 "arch",
                 "centos",

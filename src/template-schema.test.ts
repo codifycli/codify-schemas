@@ -96,5 +96,7 @@ describe('Template schema tests', () => {
     const validator = ajv.compile(codifySchema);
     expect(validator([{ type: 'template', source: 'nvm', version: '1.0.0' }])).to.be.true;
     expect(validator([{ type: 'template' }])).to.be.false;
+    expect(validator([{ type: 'template', source: 'nvm', target: 'wsl' }])).to.be.true;
+    expect(validator([{ type: 'project', windows: { distro: 'Ubuntu' } }])).to.be.true;
   })
 })

@@ -65,8 +65,8 @@ src/
 
 **Configuration Schemas:**
 - `config-file-schema.json` - Top-level array of config blocks with `type` field
-- `project-schema.json` - Special "project" block with version, plugins, description
-- `resource-schema.json` - Base schema for all resources (type, name, dependsOn, os, distro, when)
+- `project-schema.json` - Special "project" block with version, plugins, description, windows (`distro`: the WSL distro to use)
+- `resource-schema.json` - Base schema for all resources (type, name, dependsOn, os, distro, target, when). `target` (`windows`, `wsl`, `wsl:<distro>`) says where a resource goes on a Windows machine (see codify's `docs/windows-support.md`)
 - `template-schema.json` - Special "template" block (source, version, variables, when + the common resource fields)
 - `variable-schema.json` - Special "variable" block (name, valueType, label, description, options, default, sensitive, when). `name` is the identifier used by references and `--var` (`[\w-]+`); `label` is the display text and can be reworded freely
 - `notice-schema.json` - Special "notice" block: a message shown to the user (getting started steps after a template, warnings, a summary). `message` (required), `title`, `level` (info | warning | success), `stage` (apply: after the apply, default | plan: with the plan, before the confirmation), `show` (onChange: default, only if a resource it depends on changed and none failed | always), `dependsOn`, `os`, `distro`, `when`. `show` is not allowed with `stage: plan`. It is never sent to plugins
@@ -85,6 +85,7 @@ resource schema of the schemastore file.
 - Apply: Execute planned changes
 - Import: Discover existing system resources
 - Match: Find matching resource in array
+- Reboot request: a plugin asks the CLI to stop the apply and resume it after the machine restarts (`reboot_request`)
 - Suggest: Values for a parameter from the user's machine while it is being written (installed versions, files under a path, the other parameters being edited). Plugin command `suggest`
 - Resolve: Expands a virtual resource (`ResourceDefinition.virtual`, ex: node) into the resources that install it on this machine (ex: nvm with Node 22 added), or that hold what it matches for a destroy. `providers` lists the types it can resolve to; the CLI sends the project's resources of those types as `declared`. For a destroy it can also answer `choices` (every item the resources can remove, `selected` when the config matches it) and `unmanaged` (installs it can't remove), so the CLI asks which to remove. Plugin command `resolve`
 - Get Resource Info: Query resource metadata

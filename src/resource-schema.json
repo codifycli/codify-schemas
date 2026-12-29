@@ -24,7 +24,11 @@
     "os": {
       "type": "array",
       "items": {
-        "enum": ["linux", "macOS", "windows"]
+        "enum": [
+          "linux",
+          "macOS",
+          "windows"
+        ]
       },
       "uniqueItems": true
     },
@@ -34,7 +38,6 @@
         "enum": [
           "debian-based",
           "rpm-based",
-
           "arch-based",
           "arch",
           "centos",
@@ -59,6 +62,11 @@
         ]
       },
       "uniqueItems": true
+    },
+    "target": {
+      "description": "Where the resource is applied on a Windows machine: \"windows\" (Windows itself), \"wsl\" (the WSL distro Codify uses) or \"wsl:<distro>\" (a WSL distro by name). Without it, resources that only run on Windows go to Windows and the others to WSL. On macOS and Linux, resources with \"windows\" are left out and \"wsl\" means the Linux machine itself",
+      "type": "string",
+      "pattern": "^(windows|wsl(:[\\w.-]+)?)$"
     },
     "when": {
       "description": "Only include this resource if the condition matches. Keys are variable names and every key must match. Use \"any\" for alternatives. Ex: { \"siteType\": \"blog\", \"tools\": [\"docker\", \"podman\"] }",

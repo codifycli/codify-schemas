@@ -41,4 +41,12 @@ describe("project file schema tests", () => {
       }
     })).to.be.true;
   })
+
+  it('windows takes a WSL distro', () => {
+    const validator = ajv.compile(schema);
+    expect(validator({ type: 'project', windows: { distro: 'Ubuntu-24.04' } })).to.be.true;
+    expect(validator({ type: 'project', windows: {} })).to.be.true;
+    expect(validator({ type: 'project', windows: { distro: 'Ubuntu 24.04' } })).to.be.false;
+    expect(validator({ type: 'project', windows: { defaultTarget: 'wsl' } })).to.be.false;
+  })
 })

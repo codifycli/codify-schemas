@@ -51,6 +51,23 @@
             },
             "description": "Types of resources that must exist for this resource to work (ex: homebrew, xcode-tools on macOS). The CLI adds a default config for every required type that is missing from the config. Plugins built before this field existed don't send it."
           },
+          "requiresByOs": {
+            "type": "object",
+            "description": "What the resource requires on each OS (keys like a config's os field: linux, macOS, windows), also for OSes other than the one the plugin runs on. The CLI on Windows uses it to add required resources for WSL before WSL can answer. Plugins built before this field existed don't send it.",
+            "propertyNames": {
+              "enum": [
+                "linux",
+                "macOS",
+                "windows"
+              ]
+            },
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
           "primaryParameters": {
             "type": "array",
             "items": {

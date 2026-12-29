@@ -13,7 +13,19 @@ export interface ProjectConfig extends Config {
   version?: string;
   plugins?: Record<string, string>;
   description?: string;
+  windows?: WindowsProjectSettings;
 }
+
+export interface WindowsProjectSettings {
+  /** The WSL distro that WSL resources are applied to. Defaults to the default WSL distro if it is a full Linux */
+  distro?: string;
+}
+
+/**
+ * Where a resource is applied on a Windows machine: `windows` (Windows itself), `wsl` (the WSL distro Codify uses) or
+ * `wsl:<distro>`. On macOS and Linux, `windows` resources are left out and `wsl` means the machine itself.
+ */
+export type ResourceTarget = 'windows' | 'wsl' | `wsl:${string}`;
 
 export enum ResourceOs {
   LINUX = 'linux',
@@ -46,6 +58,7 @@ export interface ResourceConfig extends Config {
   dependsOn?: string[];
   os?: Array<ResourceOs>;
   distro?: Array<LinuxDistro>;
+  target?: ResourceTarget;
   when?: Condition;
 }
 
@@ -93,6 +106,8 @@ export interface TemplateConfig extends Config {
   dependsOn?: string[];
   os?: Array<ResourceOs>;
   distro?: Array<LinuxDistro>;
+  // Applied to every resource inside the template
+  target?: ResourceTarget;
   // Only include the template if the condition matches
   when?: Condition;
   // Values for the variables of the template
@@ -447,6 +462,11 @@ export interface ResourceDefinition {
    */
   requires?: string[];
   /**
+   * What the resource requires on each OS, also for OSes other than the one the plugin runs on (keyed like a config's
+   * `os`). The CLI on Windows uses it to add required resources for WSL before WSL can answer.
+   */
+  requiresByOs?: Partial<Record<`${ResourceOs}`, string[]>>;
+  /**
    * The optional parameters most people set (ex: `formulae` and `casks` of homebrew). Required parameters count as
    * primary too and aren't listed. The CLI asks for them when the resource is applied by name (`codify apply
    * homebrew`), and answers may be left empty; they are never asked for resources declared in a config file. Editors
@@ -505,6 +525,12 @@ export interface EmptyResponseData {}
 export interface ApplyNoteRequestData {
   message: string;
   resourceType?: string;
+}
+
+/** Sent by a plugin during an apply when the machine must restart before the apply can continue */
+export interface RebootRequestData {
+  resourceType?: string;
+  reason?: string;
 }
 
 export enum SpawnStatus {

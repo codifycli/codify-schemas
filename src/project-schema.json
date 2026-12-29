@@ -25,8 +25,22 @@
     "description": {
       "description": "An optional description of the codify project",
       "type": "string"
+    },
+    "windows": {
+      "description": "Settings for Windows machines",
+      "type": "object",
+      "properties": {
+        "distro": {
+          "description": "The WSL distro that resources with target \"wsl\" (and resources without a target that don't run on Windows) are applied to. Defaults to the default WSL distro when it is a full Linux distribution, else Codify installs Ubuntu",
+          "type": "string",
+          "pattern": "^[\\w.-]+$"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false,
-  "required": ["type"]
+  "required": [
+    "type"
+  ]
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "https://www.codifycli.com/reboot-request.json",
+  "title": "Reboot request",
+  "description": "Sent by a plugin during an apply when the machine must restart before the apply can continue (ex: enabling WSL's Windows features). The CLI stops after the current resource, saves the run and resumes it after the restart.",
+  "type": "object",
+  "properties": {
+    "resourceType": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "reason": {
+      "description": "Why a restart is needed, shown to the user",
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "additionalProperties": false
+}
