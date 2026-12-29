@@ -50,6 +50,7 @@ const events: RunEvent[] = [
   { type: 'message', text: 'Done' },
   { type: 'imported', resources: [{ type: 'homebrew' }], errors: [] },
   { type: 'files', files: [{ file: 'codify.jsonc', newFile: '[]', diff: '' }] },
+  { type: 'files', files: [{ file: 'codify.jsonc', previousFile: '[]', newFile: '[{}]', diff: '' }] },
   { type: 'error', error: { message: 'No', logs: [] } },
   { type: 'end', outcome: 'success' },
   { type: 'exit', exitCode: 0 },
