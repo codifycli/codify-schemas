@@ -16,9 +16,9 @@
       "pattern": "^[\\w-]+$"
     },
     "source": {
-      "description": "The template to include. Either a registry template name (\"nvm\"), a profile scoped registry template name (\"@codify/nvm\"), or a Codify dashboard document id (uuid)",
+      "description": "The template to include. Either a registry template name (\"nvm\"), a profile scoped registry template name (\"@codify/nvm\"), a Codify dashboard document id (uuid), or a codify file on this machine (\"./api/codify.jsonc\", \"~/code/app\", \"/abs/path/codify.jsonc\"). Relative paths start at the folder of the file that includes them, and a folder means the codify file in it. A file that doesn't exist yet (ex: in a repository the same apply clones) is planned and applied after the rest",
       "type": "string",
-      "pattern": "^(@[\\w.-]+\\/)?[\\w.-]+$"
+      "pattern": "^((@[\\w.-]+\\/)?[\\w.-]+|(\\.{1,2}|~)?\\/.+)$"
     },
     "version": {
       "description": "Exact semver version of the registry template. Defaults to the latest version",

@@ -27,9 +27,20 @@ describe('Template schema tests', () => {
     expect(validator({ type: 'template', source: '3b241101-e2bb-4255-8caf-4136c566a962' })).to.be.true;
 
     expect(validator({ type: 'template', source: '' })).to.be.false;
-    expect(validator({ type: 'template', source: './local/codify.jsonc' })).to.be.false;
-    expect(validator({ type: 'template', source: '/abs/codify.jsonc' })).to.be.false;
     expect(validator({ type: 'template', source: 'https://example.com/template' })).to.be.false;
+  })
+
+  it('accepts codify files and folders on this machine as the source', () => {
+    const validator = ajv.compile(schema);
+    expect(validator({ type: 'template', source: './api/codify.jsonc' })).to.be.true;
+    expect(validator({ type: 'template', source: '../shared' })).to.be.true;
+    expect(validator({ type: 'template', source: '~/code/app' })).to.be.true;
+    expect(validator({ type: 'template', source: '/abs/codify.jsonc' })).to.be.true;
+
+    expect(validator({ type: 'template', source: './' })).to.be.false;
+    expect(validator({ type: 'template', source: '~' })).to.be.false;
+    expect(validator({ type: 'template', source: 'api/codify.jsonc' })).to.be.false;
+    expect(validator({ type: 'template', source: '.../codify.jsonc' })).to.be.false;
   })
 
   it('only accepts exact semver versions', () => {

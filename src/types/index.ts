@@ -96,7 +96,8 @@ export interface VariableConfig extends Config {
 
 export interface TemplateConfig extends Config {
   type: 'template';
-  // Registry template name ("nvm"), profile scoped name ("@codify/nvm"), or a dashboard document id (uuid)
+  // Registry template name ("nvm"), profile scoped name ("@codify/nvm"), a dashboard document id (uuid), or a codify
+  // file or folder on this machine ("./api/codify.jsonc", "~/code/app"). Relative paths start at the including file
   source: string;
   // Exact semver version of a registry template. Defaults to the latest version
   version?: string;
