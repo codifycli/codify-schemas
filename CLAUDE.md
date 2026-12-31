@@ -29,11 +29,6 @@ Bump `version` in `package.json` and `package-lock.json` in the pull request. Me
 version that isn't on npm yet (`.github/workflows/publish.yaml`, tests first) and tags the commit `v<version>`; without a
 bump nothing is published. Betas: run "Publish to npm" by hand on the branch.
 
-### Scripts
-```bash
-npm run script:upload-plugin  # Upload resource schemas to Supabase registry
-```
-
 ## Architecture
 
 ### Plugin Communication Protocol
@@ -149,13 +144,8 @@ Each schema has a `.test.ts` file that:
 
 ### Resource Schema Management
 
-Resource schemas are defined in `src/schemastore/codify-schema.json` and uploaded to Supabase registry via `scripts/upload-resources.ts`. This script:
-1. Upserts "default" plugin
-2. Extracts each resource from the schema store
-3. Upserts into `registry_resources` table
-4. Extracts parameters and upserts into `registry_resource_parameters` table
-
-Requires `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, from the environment or the repository's `.env` (gitignored; `codify-infrastructure/scripts/deploy-secrets/local.mjs` writes it from the deploy `.env`)
+`src/schemastore/codify-schema.json` is for IDE autocomplete only. The registry (resources and their parameters, in
+Cloudflare D1) is filled by the default plugin's deploy through the Codify API, not from this package.
 
 ## Key Concepts
 
